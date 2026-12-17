@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://himchistka-syktyvkar.netlify.app/sitemap.xml
+Sitemap: https://himchistka-syktyvkar.ru/sitemap.xml
