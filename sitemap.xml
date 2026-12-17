@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://himchistka-syktyvkar.netlify.app/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://himchistka-syktyvkar.netlify.app/img/hero-sofa.webp</image:loc></image:image>
+    <image:image><image:loc>https://himchistka-syktyvkar.netlify.app/img/s1-before.webp</image:loc></image:image>
+    <image:image><image:loc>https://himchistka-syktyvkar.netlify.app/img/s1-after.webp</image:loc></image:image>
+    <image:image><image:loc>https://himchistka-syktyvkar.netlify.app/img/w-orange-sofa.webp</image:loc></image:image>
+    <image:image><image:loc>https://himchistka-syktyvkar.netlify.app/img/w-mattress-yellow.webp</image:loc></image:image>
+    <image:image><image:loc>https://himchistka-syktyvkar.netlify.app/img/w-carpet.webp</image:loc></image:image>
+    <image:image><image:loc>https://himchistka-syktyvkar.netlify.app/img/w-armchair.webp</image:loc></image:image>
+    <image:image><image:loc>https://himchistka-syktyvkar.netlify.app/img/w-stroller.webp</image:loc></image:image>
+  </url>
+</urlset>
