@@ -15,4 +15,41 @@
     <image:image><image:loc>https://himchistka-syktyvkar.ru/img/w-armchair.webp</image:loc></image:image>
     <image:image><image:loc>https://himchistka-syktyvkar.ru/img/w-stroller.webp</image:loc></image:image>
   </url>
+  <!-- услуги -->
+  <url>
+    <loc>https://himchistka-syktyvkar.ru/himchistka-matrasov/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://himchistka-syktyvkar.ru/img/w-mattress-yellow.webp</image:loc></image:image>
+    <image:image><image:loc>https://himchistka-syktyvkar.ru/img/mattress-compare.webp</image:loc></image:image>
+    <image:image><image:loc>https://himchistka-syktyvkar.ru/img/m-single-mattress.webp</image:loc></image:image>
+    <image:image><image:loc>https://himchistka-syktyvkar.ru/img/w-mattress-spots.webp</image:loc></image:image>
+    <image:image><image:loc>https://himchistka-syktyvkar.ru/img/m-white-mattress.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://himchistka-syktyvkar.ru/chistka-kovrov/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://himchistka-syktyvkar.ru/img/w-carpet.webp</image:loc></image:image>
+    <image:image><image:loc>https://himchistka-syktyvkar.ru/img/k-oval-carpet.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://himchistka-syktyvkar.ru/udalenie-zapaha-mochi/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://himchistka-syktyvkar.ru/img/hero-sofa.webp</image:loc></image:image>
+    <image:image><image:loc>https://himchistka-syktyvkar.ru/img/w-mattress-yellow.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://himchistka-syktyvkar.ru/himchistka-kolyasok-i-avtokresel/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://himchistka-syktyvkar.ru/img/w-stroller.webp</image:loc></image:image>
+    <image:image><image:loc>https://himchistka-syktyvkar.ru/img/w-bear.webp</image:loc></image:image>
+  </url>
+  <!-- /услуги -->
 </urlset>
