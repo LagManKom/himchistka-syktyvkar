@@ -42,15 +42,24 @@
 /* цифры и знаки — маленькие файлы, грузятся сразу, чтобы текст не «дёргался» */
 @font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/manrope-latin-s.woff2) format('woff2');unicode-range:U+0020-0021,U+0025,U+0028-0029,U+002B-003A,U+003F,U+00AB,U+00B7,U+00BB,U+00D7,U+2013-2014,U+201C-201E,U+2026}
 @font-face{font-family:'Unbounded';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/unbounded-latin-s.woff2) format('woff2');unicode-range:U+0020-0021,U+0025,U+0028-0029,U+002B-003A,U+003F,U+00AB,U+00B7,U+00BB,U+00D7,U+2013-2014,U+201C-201E,U+2026}
+/* «двойники» фирменных шрифтов: системный шрифт растянут до тех же размеров, чтобы текст не прыгал при загрузке */
+@font-face{font-family:'Manrope FB';font-weight:400;src:local("Arial");size-adjust:100.6%;ascent-override:106.0%;descent-override:29.8%;line-gap-override:0%}
+@font-face{font-family:'Manrope FB';font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:98.6%;ascent-override:108.1%;descent-override:30.4%;line-gap-override:0%}
+@font-face{font-family:'Manrope FB2';font-weight:400;src:local("Roboto"),local("Roboto-Regular");size-adjust:99.3%;ascent-override:107.4%;descent-override:30.2%;line-gap-override:0%}
+@font-face{font-family:'Manrope FB2';font-weight:700;src:local("Roboto Bold"),local("Roboto-Bold");size-adjust:103.1%;ascent-override:103.4%;descent-override:29.1%;line-gap-override:0%}
+@font-face{font-family:'Unbounded FB';font-weight:500;src:local("Arial");size-adjust:135.5%;ascent-override:73.4%;descent-override:18.1%;line-gap-override:0%}
+@font-face{font-family:'Unbounded FB';font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:129.5%;ascent-override:76.8%;descent-override:18.9%;line-gap-override:0%}
+@font-face{font-family:'Unbounded FB2';font-weight:500;src:local("Roboto"),local("Roboto-Regular");size-adjust:133.8%;ascent-override:74.4%;descent-override:18.3%;line-gap-override:0%}
+@font-face{font-family:'Unbounded FB2';font-weight:700;src:local("Roboto Bold"),local("Roboto-Bold");size-adjust:135.4%;ascent-override:73.5%;descent-override:18.1%;line-gap-override:0%}
 :root{color-scheme:light dark;
  --navy:#0a1838;--navy2:#11234f;--navy3:#1a3170;--teal:#2ad4cf;--teal2:#7af0ec;
  --bg:light-dark(#d9f3f1,#0b2638);--card:light-dark(#f2fbfa,#11344a);--ink:light-dark(#0a1838,#eaf6ff);--mute:light-dark(#3f5a72,#a8c4d6);--line:light-dark(#b5e2de,#1f4a63);--acc:light-dark(#0a9e99,#2ad4cf);
  --r:24px;--sh:0 1px 2px #0a18380d,0 12px 32px -12px #0a183826;
- --head:Unbounded,Manrope,system-ui,sans-serif}
+ --head:Unbounded,'Unbounded FB','Unbounded FB2',Manrope,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,'Manrope FB','Manrope FB2',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em}
 h1{font-size:clamp(34px,5vw,60px)}
 h2{font-size:clamp(28px,3.6vw,46px)}
