@@ -319,6 +319,11 @@ footer .logo b{font-size:13px}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+.ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:560px;margin:0 auto;display:none;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:#0a1838f2;backdrop-filter:blur(12px);box-shadow:0 10px 30px #0006,inset 0 0 0 1px #ffffff1f;color:#d5def3;font-size:14px;line-height:1.45}
+.ck.on{display:flex}
+.ck a{color:#7af0ec}
+.ck button{flex:none;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#2ad4cf;color:#0a1838;font-weight:800;cursor:pointer}
+@media(max-width:760px){.ck{bottom:86px}}
 </style>
 <!-- Яндекс Метрика: счётчик 115188516 -->
 <script>
@@ -554,7 +559,7 @@ if(g)ym(115188516,"reachGoal",g)},true);
 <footer>
  <div class="wrap">
   <a class="logo" href="#top"><img class="mono" src="img/logo.png" alt="" width="133" height="147"><span><b>Георгий · Химчистка Сыктывкар</b> <small>Выездная химчистка мебели, матрасов, ковров и штор</small></span></a>
-  <span>Сыктывкар, Эжва и пригород до 100 км · Ежедневно 9:00–20:00 · Самозанятый</span>
+  <span>Сыктывкар, Эжва и пригород до 100 км · Ежедневно 9:00–20:00 · Самозанятый Филатов Георгий Эдуардович, ИНН 112104361050 · <a href="policy.html" style="color:inherit">Политика конфиденциальности</a></span>
  </div>
 </footer>
 
@@ -678,5 +683,7 @@ if(g)ym(115188516,"reachGoal",g)},true);
  watch();
 }
 </script>
+<div class="ck" id="ck" role="region" aria-label="Уведомление о cookie"><span>Сайт использует файлы cookie и Яндекс Метрику, чтобы становиться удобнее. Продолжая, вы соглашаетесь с <a href="policy.html">политикой обработки данных</a>.</span><button type="button" id="ckb">Понятно</button></div>
+<script>(function(){var k="ck_ok",b=document.getElementById("ck");try{if(localStorage.getItem(k))return}catch(e){}b.classList.add("on");document.getElementById("ckb").onclick=function(){try{localStorage.setItem(k,"1")}catch(e){}b.classList.remove("on")}})();</script>
 </body>
 </html>
