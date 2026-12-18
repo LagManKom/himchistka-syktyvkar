@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://himchistka-syktyvkar.ru/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://himchistka-syktyvkar.ru/img/hero-sofa.webp</image:loc></image:image>
@@ -16,6 +16,24 @@
     <image:image><image:loc>https://himchistka-syktyvkar.ru/img/w-stroller.webp</image:loc></image:image>
   </url>
   <!-- услуги -->
+  <url>
+    <loc>https://himchistka-syktyvkar.ru/himchistka-divanov/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://himchistka-syktyvkar.ru/img/w-orange-sofa.webp</image:loc></image:image>
+    <image:image><image:loc>https://himchistka-syktyvkar.ru/img/w-grey-sofa.webp</image:loc></image:image>
+    <image:image><image:loc>https://himchistka-syktyvkar.ru/img/w-brown-sofa.webp</image:loc></image:image>
+    <image:image><image:loc>https://himchistka-syktyvkar.ru/img/w-mint-sofa.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://himchistka-syktyvkar.ru/himchistka-kresel-i-stulev/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://himchistka-syktyvkar.ru/img/w-armchair.webp</image:loc></image:image>
+    <image:image><image:loc>https://himchistka-syktyvkar.ru/img/w-chair.webp</image:loc></image:image>
+  </url>
   <url>
     <loc>https://himchistka-syktyvkar.ru/himchistka-matrasov/</loc>
     <lastmod>2026-12-18</lastmod>

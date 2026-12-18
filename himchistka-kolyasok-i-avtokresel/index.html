@@ -333,6 +333,25 @@ footer .logo b{font-size:13px}
 .ck button{flex:none;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#2ad4cf;color:#0a1838;font-weight:800;cursor:pointer}
 @media(max-width:760px){.ck{bottom:86px}}
 
+/* выпадающее меню «Услуги» */
+.dd{position:relative;display:flex;align-items:center}
+.ddt{display:inline-flex;align-items:center;gap:4px}
+.ddt svg{width:15px;height:15px;transition:transform .25s}
+.dd:hover .ddt svg,.dd:focus-within .ddt svg{transform:rotate(180deg)}
+.ddm{position:absolute;top:100%;left:-18px;margin-top:12px;min-width:250px;padding:8px;display:flex;flex-direction:column;border-radius:18px;background:#0a1838f7;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 40px #0008,inset 0 0 0 1px #ffffff1a;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s}
+.ddm::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.dd:hover .ddm,.dd:focus-within .ddm{opacity:1;visibility:visible;transform:none}
+.ddm a{padding:11px 14px;border-radius:12px;white-space:nowrap;color:#d5def3}
+.ddm a::after{display:none}
+.ddm a:hover{background:#ffffff12;color:#fff}
+@media(max-width:1180px){
+ .dd{display:block}
+ .ddt svg{display:none}
+ .ddm{position:static;margin:0 0 4px;padding:0 0 0 14px;min-width:0;opacity:1;visibility:visible;transform:none;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-left:2px solid #2ad4cf55;margin-left:16px}
+ .ddm::before{display:none}
+ .ddm a{font-size:15.5px;padding:10px 14px;color:#9fb0d8}
+}
+
 .crumbs{font-size:14px;color:#9fb0d8;margin-bottom:18px}
 .crumbs a{color:#c3d0ee}
 .prob{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:40px}
@@ -374,7 +393,7 @@ if(g)ym(115188516,"reachGoal",g)},true);
    <img class="mono" src="/img/logo.png" alt="" width="133" height="147">
    <span><b>Георгий</b> <small>Химчистка Сыктывкар</small></span>
   </a>
-  <nav id="nav"><a href="/himchistka-matrasov/">Матрасы</a> <a href="/chistka-kovrov/">Ковры</a> <a href="/udalenie-zapaha-mochi/">Запах мочи</a> <a href="/himchistka-kolyasok-i-avtokresel/" aria-current="page">Коляски</a> <a href="#prices">Цены</a> <a href="#contacts">Контакты</a></nav>
+  <nav id="nav"><a href="/">Главная</a> <div class="dd"><a href="/#services" class="ddt">Услуги<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><div class="ddm"><a href="/himchistka-divanov/">Химчистка диванов</a><a href="/himchistka-kresel-i-stulev/">Кресла и стулья</a><a href="/himchistka-matrasov/">Химчистка матрасов</a><a href="/chistka-kovrov/">Чистка ковров</a><a href="/udalenie-zapaha-mochi/">Удаление запаха мочи</a><a href="/himchistka-kolyasok-i-avtokresel/" aria-current="page">Коляски и автокресла</a></div></div> <a href="#prices">Цены</a> <a href="#reviews">Отзывы</a> <a href="#contacts">Контакты</a></nav>
   <a class="hphone" href="tel:+79041083898">+7 (904) 108-38-98</a>
   <a class="btn main hcta" href="https://vk.me/geohimchistka_syktyvkar">Записаться</a>
   <button type="button" class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span></button>
@@ -492,7 +511,7 @@ if(g)ym(115188516,"reachGoal",g)},true);
    <div class="kicker">Другие услуги</div>
    <h2>Что ещё могу почистить</h2>
   </div>
-  <div class="rel"><a class="rv" href="/himchistka-matrasov/"><b>Химчистка матрасов</b> <span>Пятна, пот, запах. От 1 000 ₽</span></a> <a class="rv" href="/udalenie-zapaha-mochi/"><b>Удаление запаха мочи</b> <span>Кошки, собаки, дети. Гарантия</span></a> <a class="rv" href="/chistka-kovrov/"><b>Чистка ковров</b> <span>На месте или в цехе. От 450 ₽/м²</span></a> <a class="rv home" href="/"><b>Диваны и кресла</b> <span>Все услуги и цены на главной</span></a></div>
+  <div class="rel"><a class="rv" href="/himchistka-divanov/"><b>Химчистка диванов</b> <span>Прямые и угловые. От 1 600 ₽</span></a> <a class="rv" href="/himchistka-matrasov/"><b>Химчистка матрасов</b> <span>Пятна, пот, запах. От 1 000 ₽</span></a> <a class="rv" href="/udalenie-zapaha-mochi/"><b>Удаление запаха мочи</b> <span>Кошки, собаки, дети. Гарантия</span></a> <a class="rv" href="/chistka-kovrov/"><b>Чистка ковров</b> <span>На месте или в цехе. От 450 ₽/м²</span></a> <a class="rv home" href="/"><b>Все услуги</b> <span>Цены, работы и отзывы на главной</span></a></div>
  </div>
 </section>
 <section class="contacts" id="contacts">
