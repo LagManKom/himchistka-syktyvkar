@@ -162,8 +162,9 @@ nav a:hover::after{transform:scaleX(1)}
 /* why */
 .why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
-.stat{border-radius:20px;padding:22px;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff1a;container-type:inline-size;min-width:0}
-.stat b{display:block;font:700 clamp(22px,2.3vw,32px)/1 var(--head);font-size:min(32px,22cqi);color:var(--teal);margin-bottom:10px;white-space:nowrap}
+.stat{border-radius:20px;padding:22px 18px;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff1a;container-type:inline-size;min-width:0}
+.stat b{display:block;font:700 clamp(22px,2.3vw,32px)/1 var(--head);font-size:min(32px,19.5cqi);color:var(--teal);margin-bottom:10px;white-space:nowrap}
+.stat b small{font-size:.55em;margin-right:.1em}
 .stat span{font-size:14px;color:#b8c6e6}
 .feats{display:grid;gap:14px}
 .ft{display:flex;gap:18px;padding:22px;border-radius:20px;background:#ffffff08;box-shadow:inset 0 0 0 1px #ffffff14;transition:background .3s,transform .3s}
@@ -373,7 +374,7 @@ footer .logo b{font-size:13px}
    <div class="stats">
     <div class="stat"><b>5,0</b><span>оценка в отзывах на Авито</span></div>
     <div class="stat"><b>100 км</b><span>радиус выезда от Сыктывкара</span></div>
-    <div class="stat"><b>от 300 ₽</b><span>минимальная цена за предмет</span></div>
+    <div class="stat"><b><small>от</small> 300 ₽</b><span>минимальная цена за предмет</span></div>
    </div>
   </div>
   <div class="feats">
