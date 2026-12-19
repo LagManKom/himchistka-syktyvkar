@@ -414,6 +414,17 @@ footer .logo b{font-size:13px}
 .calc.has .cmin{font-size:13px}.calc.has .csum .btn{min-height:44px}}
 @media(max-width:560px){.crow{flex-wrap:wrap;padding:12px 16px}.crow .nm{flex:1 1 100%}.crow select{margin-left:auto}.cg summary{padding:16px}}
 /* /калькулятор */
+
+/* окно «Расчёт скопирован» */
+.cdlg{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);border:0;padding:26px 24px 22px;border-radius:24px;background:linear-gradient(140deg,var(--navy),var(--navy3));color:#fff;box-shadow:0 30px 60px #0009}
+.cdlg::backdrop{background:#04102acc;backdrop-filter:blur(4px)}
+.cdlg h3{margin:0 36px 12px 0;font-size:22px}
+.cdlg ol{margin:0 0 14px;padding-left:22px;line-height:1.5;color:#d5def3}
+.cdlg ol li{margin:4px 0}.cdlg ol b{color:#fff}
+.cdlg textarea{width:100%;box-sizing:border-box;resize:none;border:0;border-radius:14px;padding:12px 14px;font:inherit;font-size:14px;line-height:1.45;background:#ffffff14;color:#e8eefc}
+.cdb{display:grid;gap:10px;margin-top:14px}
+.cdx{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:12px;background:#ffffff14;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.cdok{margin:10px 0 0;text-align:center;color:var(--teal);font-weight:700}
 </style>
 <!-- Яндекс Метрика: счётчик 115188516 -->
 <script>
@@ -626,13 +637,27 @@ if(g)ym(115188516,"reachGoal",g)},true);
     <ul class="cl" id="cl"><li class="ce">Пока ничего не выбрано</li></ul>
     <label class="cout"><input type="checkbox" id="cout"> За городом<span class="cx"> (пригород до 100 км)</span></label>
     <p class="cnote">Минимальный заказ — 1 500 ₽. Выезд за город — по договорённости. Точную цену назову по фото, до выезда.</p>
-    <a class="btn main" id="csend" href="https://vk.me/geohimchistka_syktyvkar" target="_blank" rel="noopener">Отправить расчёт ВКонтакте</a>
+    <button type="button" class="btn main" id="csend">Отправить расчёт ВКонтакте</button>
     <button type="button" class="creset" id="creset">Сбросить</button>
-    <p class="ctoast" id="ctoast" hidden>Расчёт скопирован — вставьте его в сообщение и приложите фото.</p>
    </aside>
   </div>
  </div>
 </section>
+<dialog class="cdlg" id="cdlg" aria-labelledby="cdlgt">
+ <button type="button" class="cdx" id="cdx" aria-label="Закрыть">×</button>
+ <h3 id="cdlgt">Расчёт скопирован</h3>
+ <ol>
+  <li>Нажмите «Открыть ВКонтакте» — откроется чат со мной.</li>
+  <li>Нажмите на поле сообщения и выберите <b>«Вставить»</b> (на компьютере — Ctrl+V).</li>
+  <li>Приложите фото мебели и отправьте.</li>
+ </ol>
+ <textarea id="cmsg" readonly rows="6" aria-label="Текст расчёта"></textarea>
+ <div class="cdb">
+  <a class="btn main" id="cdvk" href="https://vk.me/geohimchistka_syktyvkar" target="_blank" rel="noopener">Открыть ВКонтакте</a>
+  <button type="button" class="btn ghost" id="cdcopy">Скопировать ещё раз</button>
+ </div>
+ <p class="cdok" id="cdok" hidden>Скопировано ✓</p>
+</dialog>
 <script>
 {
  const MIN=1500,$=id=>document.getElementById(id),root=$('calc'),rows=[...root.querySelectorAll('.crow')];
@@ -665,12 +690,22 @@ if(g)ym(115188516,"reachGoal",g)},true);
  root.addEventListener('input',calc);
  root.addEventListener('change',e=>{if(e.target.tagName==='SELECT'){const o=e.target.closest('.crow').querySelector('output');if(!+o.value)o.value=1}calc()});
  $('creset').onclick=()=>{root.querySelectorAll('output').forEach(o=>o.value=0);root.querySelectorAll('.crow input').forEach(i=>i.value='');root.querySelectorAll('.crow select').forEach(s=>s.value='1');$('cout').checked=false;calc()};
+ const dlg=$('cdlg'),box=$('cmsg');
+ function copy(){const ok=()=>{const t=$('cdok');t.hidden=false;clearTimeout(copy.t);copy.t=setTimeout(()=>t.hidden=true,2500)};
+  const old=()=>{box.focus();box.select();try{document.execCommand('copy');ok()}catch(e){}box.setSelectionRange(0,0);box.blur()};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(box.value).then(ok,old);else old()}
  $('csend').addEventListener('click',()=>{
-  const r=calc();if(!r.lines.length)return;
-  const msg='Здравствуйте! Посчитал(а) на сайте:\n'+r.lines.map(x=>'— '+x[0]).join('\n')+'\nПримерно: '+r.txt.replace(/\u00a0/g,' ')+($('cout').checked?' (я за городом)':'')+'\nПрикладываю фото.';
-  try{navigator.clipboard.writeText(msg).then(()=>{const t=$('ctoast');t.hidden=false;setTimeout(()=>t.hidden=true,8000)})}catch(e){}
+  const r=calc();
+  const msg=r.lines.length?'Здравствуйте! Посчитал(а) на сайте:\n'+r.lines.map(x=>'— '+x[0]).join('\n')+'\nПримерно: '+r.txt.replace(/\u00a0/g,' ')+($('cout').checked?' (я за городом)':'')+'\nПрикладываю фото.':'Здравствуйте! Хочу узнать стоимость химчистки. Прикладываю фото.';
+  box.value=msg;
+  if(dlg.showModal){dlg.showModal();box.scrollTop=0}else{window.open($('cdvk').href,'_blank');return}
+  copy();
   try{ym(115188516,'reachGoal','calc_send')}catch(e){}
  });
+ $('cdcopy').onclick=copy;
+ $('cdx').onclick=()=>dlg.close();
+ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+ $('cdvk').addEventListener('click',()=>{try{ym(115188516,'reachGoal','vk_click')}catch(e){}});
  calc();
 }
 </script>
