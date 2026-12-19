@@ -469,6 +469,10 @@ body:has(dialog[open]){overflow:hidden}
  .gi{flex:0 0 80%;margin:0;scroll-snap-align:center}
  .swipe{display:inline;color:var(--acc);font-weight:700}
 }
+
+/* плашки «До/После» прячутся, когда ползунок закрывает их сторону */
+.cmp .tg{transition:opacity .2s,transform .2s}
+.cmp .tg.off{opacity:0;transform:scale(.9)}
 </style>
 <!-- Яндекс Метрика: счётчик 115188516 -->
 <script>
@@ -978,5 +982,15 @@ if(g)ym(115188516,"reachGoal",g)},true);
 </script>
 <div class="ck" id="ck" role="region" aria-label="Уведомление о cookie"><span>Сайт использует файлы cookie и Яндекс Метрику, чтобы становиться удобнее. Продолжая, вы соглашаетесь с <a href="policy.html">политикой обработки данных</a>.</span><button type="button" id="ckb">Понятно</button></div>
 <script>(function(){var k="ck_ok",b=document.getElementById("ck");try{if(localStorage.getItem(k))return}catch(e){}b.classList.add("on");document.getElementById("ckb").onclick=function(){try{localStorage.setItem(k,"1")}catch(e){}b.classList.remove("on")}})();</script>
+<script>
+{
+ const c=document.getElementById('cmp'),L=c.querySelector('.tg.l'),R=c.querySelector('.tg.r');
+ const upd=()=>{const v=parseFloat(c.style.getPropertyValue('--p')),x=c.clientWidth*(isNaN(v)?50:v)/100;
+  L.classList.toggle('off',x<L.offsetLeft+L.offsetWidth+6);
+  R.classList.toggle('off',x>R.offsetLeft-6)};
+ new MutationObserver(upd).observe(c,{attributes:true,attributeFilter:['style']});
+ addEventListener('resize',upd);upd();
+}
+</script>
 </body>
 </html>
